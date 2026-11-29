@@ -597,6 +597,8 @@ html.experience-mode::-webkit-scrollbar-thumb:hover { background: var(--scroll-t
 /* Page curtain (PageCurtain.jsx): a heavy accent-coloured drop between pages. It
    casts a shadow on the page as it falls and names where you are going. */
 .exp-curtain { position: fixed; inset: 0; z-index: 1400; display: grid; place-items: center; visibility: hidden; background: var(--exp-accent); color: var(--exp-on-accent); box-shadow: 0 40px 70px -30px color-mix(in srgb, var(--exp-shadow) 50%, transparent); }
+/* The cloth's curved trailing edge, as on the first-load preloader: it leads the drop and swells on the lift. */
+.exp-curtain-hem { position: absolute; left: -15%; right: -15%; top: calc(100% - 1px); height: 22vh; background: var(--exp-accent); border-radius: 0 0 50% 50%; transform: scaleY(0); transform-origin: 50% 0; pointer-events: none; }
 .exp-curtain p { margin: 0; text-align: center; font-size: clamp(56px, 10vw, 160px); font-weight: 500; line-height: 0.95; letter-spacing: -0.07em; }
 .exp-curtain-line { display: block; overflow: clip; padding: 0.06em 0.12em 0.14em; }
 .exp-curtain-line > * { display: block; }
@@ -613,3 +615,6 @@ html.experience-mode::-webkit-scrollbar-thumb:hover { background: var(--scroll-t
 .exp-knot-mark { display: inline-block; width: 0.86em; height: 0.86em; vertical-align: -0.08em; overflow: visible; }
 .exp-ribbon-track .exp-knot-mark { vertical-align: -0.04em; }
 
+
+/* Text for screen readers and search engines that is not drawn on screen. */
+.exp-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }

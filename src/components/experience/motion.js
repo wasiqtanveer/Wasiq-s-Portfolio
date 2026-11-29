@@ -143,9 +143,22 @@ export const heroRig = { slot: null, version: 0, journey: 0, introAt: undefined 
 // When a page curtain will lift (performance.now() ms), so entrances wait for
 // it. On first load the hero entrance also waits for the preloader to release.
 let releaseIntro = () => {};
+const arm = () => new Promise((resolve) => { releaseIntro = resolve; });
 export const pageCurtain = {
   revealAt: 0,
   covered: true, // the preloader hides the page; the knot need not draw under it
-  preload: typeof window === 'undefined' ? null : new Promise((resolve) => { releaseIntro = resolve; }),
+  preload: typeof window === 'undefined' ? null : arm(),
+  // A page curtain re-arms the same gate, so the new page's entrance waits
+  // for the real lift rather than guessing a time.
+  hold() { this.preload = arm(); },
   release() { this.preload = null; releaseIntro(); },
 };
+
+/** Resolves when the browser has a quiet moment (capped), so a reveal never shares a frame with heavy work. */
+export const mainThreadIdle = (timeout = 400) => new Promise((resolve) => {
+  if ('requestIdleCallback' in window) window.requestIdleCallback(() => resolve(), { timeout });
+  else setTimeout(resolve, 60);
+});
+
+/** Fired by ExperienceApp once a route has mounted, fonts are in and ScrollTrigger has measured it. */
+export const ROUTE_SETTLED = 'exp:route-settled';

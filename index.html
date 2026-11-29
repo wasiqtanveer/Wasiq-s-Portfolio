@@ -7,15 +7,17 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#0e6b4c" />
-  <title>Wasiq Tanveer — Full Stack Developer</title>
-  <meta name="description" content="Full Stack Developer based in Pakistan. Building clean, scalable web applications. Open to freelance and full-time opportunities." />
+  <title>Wasiq Tanveer — Full Stack Developer | React, Node.js &amp; Automation</title>
+  <meta name="description" content="Wasiq Tanveer, full stack developer in Pakistan: React and Node.js web apps, client dashboards, Chrome extensions and Python automation. Open to remote work." />
   <meta name="author" content="Wasiq Tanveer" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Wasiq Tanveer — Full Stack Developer" />
-  <meta property="og:description" content="Full Stack Developer based in Pakistan. Open to work." />
+  <meta property="og:site_name" content="Wasiq Tanveer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Wasiq Tanveer — Full Stack Developer | React, Node.js &amp; Automation" />
+  <meta property="og:description" content="Wasiq Tanveer, full stack developer in Pakistan: React and Node.js web apps, client dashboards, Chrome extensions and Python automation. Open to remote work." />
   <meta property="og:image" content="https://wasiq-portfolio-delta.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,14 +26,15 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Wasiq Tanveer — Full Stack Developer" />
-  <meta name="twitter:description" content="Full Stack Developer based in Pakistan. Open to work." />
+  <meta name="twitter:title" content="Wasiq Tanveer — Full Stack Developer | React, Node.js &amp; Automation" />
+  <meta name="twitter:description" content="Wasiq Tanveer, full stack developer in Pakistan: React and Node.js web apps, client dashboards, Chrome extensions and Python automation. Open to remote work." />
+  <meta name="twitter:image:alt" content="Wasiq Tanveer, developer and creative problem solver" />
   <meta name="twitter:image" content="https://wasiq-portfolio-delta.vercel.app/og-image.png" />
 
   <!-- Canonical -->
   <link rel="canonical" href="https://wasiq-portfolio-delta.vercel.app/" />
 
-  <!-- Structured data -->
+  <!-- Structured data (the build replaces this with the full per-route graph: seo/staticPages.js) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,14 +44,14 @@
     "url": "https://wasiq-portfolio-delta.vercel.app/",
     "image": "https://wasiq-portfolio-delta.vercel.app/og-image.png",
     "sameAs": [
-      "https://github.com/wasiqtanveer"
+      "https://github.com/wasiqtanveer",
+      "https://www.linkedin.com/in/wasiq-tanveer"
     ],
     "knowsAbout": ["React", "Node.js", "JavaScript", "Full Stack Development"],
     "address": { "@type": "PostalAddress", "addressCountry": "PK" }
   }
   </script>
 
-  <!-- Google Fonts with font-display: swap -->
   <!-- Fonts are served from this site (/fonts), not Google: no third-party
        connection to wait on (it took up to 2 s), and the two faces the preloader
        and hero are set in are preloaded so they are ready with the first paint.
@@ -69,6 +72,19 @@
     .exp-loader { position: fixed; inset: 0; z-index: 1450; display: flex; flex-direction: column; justify-content: space-between; padding: 0 4vw; background: #0e6b4c; color: #f1f6f2; font-family: 'Inter Tight', Arial, sans-serif; }
     /* The curtain's trailing edge: a curved hem below the panel that swells as
        it is pulled up, so the lift reads as cloth, not a sliding box. */
+    /* The curtain is only drawn once the boot script below has run (it adds
+       .exp-booting before the first paint). Without JavaScript, the static
+       content in #root is simply readable. */
+    html:not(.exp-booting) .exp-loader { display: none; }
+    .exp-no-static .seo-static { display: none; }
+    /* The static, crawlable copy of the page (seo/staticPages.js). Visitors with
+       JavaScript never see it: it sits under the curtain until React replaces it. */
+    .seo-static { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; font: 17px/1.6 'DM Sans', Arial, sans-serif; color: #1c1f1c; background: #eef0eb; }
+    .seo-static h1 { font: 700 40px/1.1 'Inter Tight', Arial, sans-serif; margin: 32px 0 16px; }
+    .seo-static h2 { font: 600 26px/1.2 'Inter Tight', Arial, sans-serif; margin: 48px 0 12px; }
+    .seo-static h3 { font-size: 19px; margin: 28px 0 4px; }
+    .seo-static a { color: #0e6b4c; }
+    .seo-static img { display: block; max-width: 100%; height: auto; margin-top: 12px; border-radius: 8px; }
     .exp-loader-hem { position: absolute; left: -15%; right: -15%; top: calc(100% - 1px); height: 22vh; background: #0e6b4c; border-radius: 0 0 50% 50%; transform: scaleY(0); transform-origin: 50% 0; pointer-events: none; }
     .exp-loader-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
     .exp-loader-mark { display: flex; align-items: center; height: 105px; font-size: 36px; font-weight: 800; letter-spacing: -0.075em; line-height: 1; }
@@ -126,8 +142,8 @@
     // same offset (the trailing 0, then the leading 0), so the jump is invisible.
     (() => {
       const el = document.getElementById('exp-boot');
-      if (location.pathname.startsWith('/paper')) { el.remove(); return; }
       const root = document.documentElement;
+      if (location.pathname.startsWith('/paper')) { el.remove(); root.classList.add('exp-no-static'); return; }
       root.classList.add('exp-booting');
       // The scroll lock is part of the curtain, from the first paint: it must not
       // wait for the app to mount (which, on a busy page, can take a while).
@@ -265,7 +281,8 @@
           next[0].onfinish = () => resolve();
         }),
         lift: (onUncover) => new Promise((resolve) => {
-          const done = () => { window.__boot.remove(); resolve(); };
+          performance.mark('boot:lift');
+          const done = () => { performance.mark('boot:lifted'); window.__boot.remove(); resolve(); };
           if (reduce) {
             root.classList.add('exp-lifting');
             onUncover();

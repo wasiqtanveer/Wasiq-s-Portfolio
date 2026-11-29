@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { pageCurtain, fontsSettled } from './motion';
+import { pageCurtain, fontsSettled, mainThreadIdle } from './motion';
 
 // The first-load curtain itself lives in index.html (#exp-boot), so it is on
 // screen and moving before any of this code has loaded. This component only
@@ -65,6 +65,10 @@ export default function Preloader() {
       boot.stage('Ready when you are.', 350);
       boot.finish()
         .then(() => new Promise((resolve) => timers.push(setTimeout(resolve, HOLD))))
+        // Lift in a quiet moment: the lift itself runs on the compositor, but
+        // the hero's entrance it starts does not, and must not share frames
+        // with leftover start-up work (shader linking, image decode).
+        .then(() => mainThreadIdle(350))
         .then(() => alive && boot.lift(release))
         .then(uncover);
     };

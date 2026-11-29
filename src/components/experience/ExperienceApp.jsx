@@ -13,7 +13,8 @@ import PageCurtain from './PageCurtain';
 import Preloader from './Preloader';
 import { sound } from './sfx';
 import Portfolio, { WorkIndex } from './Portfolio';
-import { travelTo, fontsSettled } from './motion';
+import { travelTo, fontsSettled, ROUTE_SETTLED } from './motion';
+import useRouteMeta from '../../seo/useRouteMeta';
 import './experience.css';
 
 const PaperLab = lazy(() => import('../../pages/PaperLab'));
@@ -24,6 +25,7 @@ if (window.location.hash.startsWith('#/')) window.history.replaceState(null, '',
 function Experience() {
   const { pathname, hash } = useLocation();
   const isPaper = pathname === '/paper';
+  useRouteMeta(pathname);
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('experience-mode', !isPaper);
     return () => document.documentElement.classList.remove('experience-mode');
@@ -99,6 +101,7 @@ function Experience() {
           if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
           else target.scrollIntoView();
         }
+        window.dispatchEvent(new Event(ROUTE_SETTLED));
       };
       // Let route layout effects and the pinned timeline settle before using
       // their final positions. CSS scroll-padding owns the header offset.
