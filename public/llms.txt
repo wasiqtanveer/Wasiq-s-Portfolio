@@ -3,23 +3,25 @@
 > Portfolio of Wasiq Tanveer, a full stack developer and creative problem solver
 > based in Pakistan. He builds React and Node.js web apps, client dashboards,
 > Chrome extensions and Python automation. Open to remote freelance and
-> full-time work. Contact: mwasqit@gmail.com
+> full-time work. Contact: mwasiqt@gmail.com
 
 ## Pages
 
 - [Home](https://wasiq-portfolio-delta.vercel.app/): Introduction, selected work, about, skills and contact
 - [All projects](https://wasiq-portfolio-delta.vercel.app/work): Every project and experiment, with descriptions and links
+- Project pages: /work/ads-console, /work/nigraan, /work/paper-vault, /work/cr-attendance
 
 ## Featured projects
 
-- [Ads Acceleration](https://adsacceleration.com) (2025, full stack): The website and client console of an Amazon PPC agency. Clients read campaign performance, change budgets and bids, and launch campaigns without opening Amazon Ads. React, Cloudflare Workers, D1, Node.js.
-- [Paper Vault](https://paper-vault-ivory.vercel.app/) (2025, full stack): A student-built library for discovering, uploading and sharing academic material. React, Supabase, Cloudflare R2.
-- [Notely](https://github.com/wasiqtanveer/10Pearls-Shine-Internship-Project-Cohort-9) (2026, MERN, 10Pearls Shine internship Cohort 9): Note-taking app with rich text, live search, pinning and a 7-day trash. 116 tests, passed SonarQube quality gate. React 19, Express 5, PostgreSQL.
+- [Ads Acceleration Console](https://wasiq-portfolio-delta.vercel.app/work/ads-console) (2025 to now, active): The client console of an Amazon PPC agency: 15+ reports, a campaign builder, per-client access with an audit log, a nightly Cloudflare Worker pulling Amazon Ads, Keepa and Datarova data into D1, and an MCP server so Claude can read it. React 19, Cloudflare Workers, D1.
+- [Nigraan](https://wasiq-portfolio-delta.vercel.app/work/nigraan) (2026 to now, final year project, in development, with Nasir Hayat and Kafayat Ullah Afridi): Fall detection with WiFi alone. ESP32-S3 boards measure channel state information, an LSTM detects falls, and the app calls the patient and alerts a supervisor. ESP-IDF, Python, LSTM.
+- [Paper Vault](https://wasiq-portfolio-delta.vercel.app/work/paper-vault) (2025, maintained): A moderated archive where students upload past exam papers and moderators approve them. React, Supabase, Cloudflare R2.
+- [CR Attendance](https://wasiq-portfolio-delta.vercel.app/work/cr-attendance) (2025, maintained): A phone-first attendance PWA for class representatives, with Excel import and styled Excel export. React 19, Supabase.
 
 ## Other work
 
+- [Notely](https://github.com/wasiqtanveer/10Pearls-Shine-Internship-Project-Cohort-9) (10Pearls Shine internship, MERN): Note-taking app with rich text, live search and pinning; 116 tests
 - [Graft](https://higgsfield-rebuild.vercel.app): AI image generator redesign where prompts fork like code and keep their lineage
-- [CR Attendance](https://crattendanceapp.vercel.app/login): Attendance app for class representatives
 - [coldstart](https://github.com/wasiqtanveer/coldstart): Python tool that finds a verified work email from a brand name using public sources only
 - [Full Scale](https://wasiqtanveer.github.io/FullScale-Showroom/): A furniture showroom drawn as a walkable architect's floor plan
 - [WhatsApp Moderation Bot](https://github.com/wasiqtanveer/whatsapp-ai-moderator): Pluggable rule engine for moderating group chats
@@ -30,10 +32,10 @@
 
 ## Skills
 
-React, Next.js, Node.js, Express, TypeScript, JavaScript, PostgreSQL, Supabase, Cloudflare Workers, Python, Chrome Extensions, GSAP, Three.js, GitHub Actions
+React, Next.js, Node.js, Express, TypeScript, JavaScript, PostgreSQL, Supabase, Cloudflare Workers, Cloudflare D1, Python, ESP32 / ESP-IDF, machine learning (LSTM), MCP, Chrome Extensions, GSAP, Three.js, GitHub Actions
 
 ## Links
 
 - [GitHub](https://github.com/wasiqtanveer)
 - [LinkedIn](https://www.linkedin.com/in/wasiq-tanveer)
-- [CV (PDF)](https://wasiq-portfolio-delta.vercel.app/Wasiq_CV_v2.pdf)
+- [CV (PDF)](https://wasiq-portfolio-delta.vercel.app/Wasiq_Tanveer_CV.pdf)

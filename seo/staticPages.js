@@ -23,12 +23,12 @@ const attrUrl = (url) => esc(url.replace(/%20/g, ' ').replace(/ /g, '%20'));
 
 async function loadData(root) {
   const load = (file) => import(pathToFileURL(path.join(root, file)).href + `?t=${Date.now()}`);
-  const [{ projects, experiments }, site, meta] = await Promise.all([
+  const [{ projects, experiments, projectBySlug }, site, meta] = await Promise.all([
     load('src/components/experience/projects.js'),
     load('src/siteConfig.js'),
     load('src/seo/routeMeta.js'),
   ]);
-  return { projects, experiments, ...site, ...meta };
+  return { projects, experiments, projectBySlug, ...site, ...meta };
 }
 
 const ABOUT = [
@@ -40,16 +40,16 @@ const CAPABILITIES = [
   ['Full-stack products', 'From the first interface to the database behind it. Complete web applications, built to be used.', 'Node.js, TypeScript, PostgreSQL, Supabase'],
   ['Tools & automation', 'Custom extensions, integrations, and workflows that take repetitive work off your hands.', 'Python, Chrome Extensions, APIs, GitHub Actions'],
 ];
-const SKILLS = ['React', 'Next.js', 'Node.js', 'Express', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Supabase', 'Cloudflare Workers', 'Python', 'Chrome Extensions', 'GSAP', 'Three.js', 'GitHub Actions', 'Full Stack Development', 'Automation'];
+const SKILLS = ['React', 'Next.js', 'Node.js', 'Express', 'TypeScript', 'JavaScript', 'PostgreSQL', 'Supabase', 'Cloudflare Workers', 'Cloudflare D1', 'Python', 'Chrome Extensions', 'ESP32', 'Machine Learning', 'MCP', 'GSAP', 'Three.js', 'GitHub Actions', 'Full Stack Development', 'Automation'];
 
-const projectUrl = (item, d) => item.url || d.SOCIAL_LINKS.find((link) => link.name === 'GitHub')?.url;
+const projectUrl = (item, d) => item.url || (item.slug ? `${d.SITE_URL}/work/${item.slug}` : d.SOCIAL_LINKS.find((link) => link.name === 'GitHub')?.url);
 
 function featuredHtml(d) {
   return d.projects.map((p) => `<article>
-<h3><a href="${esc(p.url)}" rel="noopener">${esc(p.title)}</a></h3>
-<p><strong>${esc(p.category)}</strong> · ${esc(p.year)}</p>
+<h3><a href="/work/${esc(p.slug)}">${esc(p.title)}</a></h3>
+<p><strong>${esc(p.category)}</strong> · ${esc(p.year)} · ${esc(p.status)}</p>
 <p>${esc(p.description)}</p>
-<p>Built with ${esc(p.tags.join(', '))}.</p>
+<p>Built with ${esc(p.tags.join(', '))}. <a href="/work/${esc(p.slug)}">Read about ${esc(p.short)}</a>${p.url ? ` · <a href="${esc(p.url)}" rel="noopener">Visit</a>` : ''}</p>
 ${p.image ? `<img src="${attrUrl(p.image)}" alt="${esc(p.gallery?.[0]?.alt ?? `${p.title} interface`)}" width="1366" height="650" loading="lazy" decoding="async">` : ''}
 </article>`).join('\n');
 }
@@ -68,7 +68,7 @@ function contactHtml(d) {
 <h2>Contact Wasiq Tanveer</h2>
 <p>Have a spark? Let’s make it real. No perfect brief required: a rough idea or a bold what-if is enough to start.</p>
 <p>Email: <a href="${esc(d.CONTACT_MAILTO)}">${esc(d.CONTACT_EMAIL)}</a> · Replies ${esc(d.RESPONSE_TIME.toLowerCase())} · ${esc(d.TIMEZONE)}</p>
-<ul>${socials}<li><a href="/Wasiq_CV_v2.pdf">CV (PDF)</a></li></ul>
+<ul>${socials}<li><a href="/Wasiq_Tanveer_CV.pdf">CV (PDF)</a></li></ul>
 </section>`;
 }
 
@@ -118,6 +118,33 @@ ${contactHtml(d)}
 </main>${footer}</div>`;
 }
 
+function projectBody(p, d) {
+  const pg = p.page;
+  const i = d.projects.indexOf(p);
+  const next = d.projects[(i + 1) % d.projects.length];
+  const shots = (p.gallery ?? [{ src: p.image, alt: `${p.title} interface` }]).map((g) => `<img src="${attrUrl(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async">`).join('\n');
+  const sections = pg.sections.map((sec) => `<section><h2>${esc(sec.heading)}</h2>${(sec.body ?? []).map((t) => `<p>${esc(t)}</p>`).join('')}${sec.list ? `<ul>${sec.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${(sec.after ?? []).map((t) => `<p>${esc(t)}</p>`).join('')}${sec.image ? `<img src="${attrUrl(sec.image.src)}" alt="${esc(sec.image.alt)}" width="${sec.image.width}" height="${sec.image.height}" loading="lazy" decoding="async">` : ''}</section>`).join('\n');
+  const extra = (pg.extraImages ?? []).map((im) => `<img src="${attrUrl(im.src)}" alt="${esc(im.alt)}" width="${im.width}" height="${im.height}" loading="lazy" decoding="async">`).join('');
+  const links = pg.links.length ? `<section><h2>Links</h2><ul>${pg.links.map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul></section>` : '';
+  return `<div class="seo-static">${nav}
+<main id="main-content">
+<p><a href="/work">← All projects</a></p>
+<article>
+<h1>${esc(p.title)}</h1>
+<p><strong>${esc(p.category)}</strong> · ${esc(p.year)} · ${esc(p.status)}${p.team ? ` · With ${esc(p.team.join(' and '))}` : ''}</p>
+<p>${esc(pg.intro)}</p>
+${shots}
+${sections}
+${extra}
+<section><h2>Built with</h2><p>${esc(pg.stack.join(', '))}</p></section>
+${links}
+${pg.note ? `<p>${esc(pg.note)}</p>` : ''}
+</article>
+<p>Next project: <a href="/work/${esc(next.slug)}">${esc(next.title)}</a></p>
+${contactHtml(d)}
+</main>${footer}</div>`;
+}
+
 function person(d) {
   return {
     '@type': 'Person',
@@ -140,7 +167,9 @@ const creativeWork = (item, d) => ({
   '@type': 'CreativeWork',
   name: item.title,
   description: item.description,
-  url: projectUrl(item, d),
+  url: item.slug ? `${d.SITE_URL}/work/${item.slug}` : projectUrl(item, d),
+  ...(item.url && item.slug ? { sameAs: item.url } : {}),
+  ...(item.team ? { contributor: item.team.map((name) => ({ '@type': 'Person', name })) } : {}),
   genre: item.category ?? item.type,
   ...(item.year ? { dateCreated: item.year } : {}),
   ...(item.tags ? { keywords: item.tags.join(', ') } : {}),
@@ -150,7 +179,19 @@ const creativeWork = (item, d) => ({
 
 function jsonLd(route, d) {
   const all = [...d.projects, ...d.experiments];
-  const graph = route === '/paper' ? [website(d), person(d)] : route === '/'
+  const project = route.startsWith('/work/') && d.projectBySlug(route.slice(6));
+  const graph = project ? [website(d), person(d), {
+      '@type': 'WebPage', '@id': `${d.SITE_URL}${route}#page`, url: `${d.SITE_URL}${route}`, name: d.routeMeta[route].title,
+      description: d.routeMeta[route].description, isPartOf: { '@id': `${d.SITE_URL}/#website` }, mainEntity: creativeWork(project, d),
+    }, {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${d.SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${d.SITE_URL}/work` },
+        { '@type': 'ListItem', position: 3, name: project.title, item: `${d.SITE_URL}${route}` },
+      ],
+    }]
+    : route === '/paper' ? [website(d), person(d)] : route === '/'
     ? [website(d), person(d), {
         '@type': 'ProfilePage', '@id': `${d.SITE_URL}/#profile`, url: `${d.SITE_URL}/`, name: d.routeMeta['/'].title,
         description: d.routeMeta['/'].description, isPartOf: { '@id': `${d.SITE_URL}/#website` }, mainEntity: { '@id': `${d.SITE_URL}/#person` },
@@ -187,7 +228,8 @@ export function renderRoute(html, route, d) {
   html = swap(html, /<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${esc(title)}" />`, 'twitter:title');
   html = swap(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${esc(description)}" />`, 'twitter:description');
   html = swap(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${jsonLd(route, d)}\n</script>`, 'JSON-LD');
-  const body = { '/': homeBody, '/work': workBody }[route];
+  const project = route.startsWith('/work/') && d.projectBySlug(route.slice(6));
+  const body = project ? () => projectBody(project, d) : { '/': homeBody, '/work': workBody }[route];
   if (body) html = swap(html, /<div id="root"><\/div>/, `<div id="root">${body(d)}</div>`, '#root');
   return html;
 }
@@ -195,7 +237,7 @@ export function renderRoute(html, route, d) {
 const sitemap = (d) => {
   const today = new Date().toISOString().slice(0, 10);
   const entry = (loc, priority) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entry(`${d.SITE_URL}/`, '1.0')}\n${entry(`${d.SITE_URL}/work`, '0.8')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entry(`${d.SITE_URL}/`, '1.0')}\n${entry(`${d.SITE_URL}/work`, '0.8')}\n${d.projects.map((p) => entry(`${d.SITE_URL}/work/${p.slug}`, '0.7')).join('\n')}\n</urlset>\n`;
 };
 
 /** Vite plugin: writes dist/index.html (home) and dist/work/index.html, and a dated sitemap. */
@@ -210,7 +252,7 @@ export default function staticPages() {
       const shell = await fs.readFile(path.join(outDir, 'index.html'), 'utf8');
       await fs.writeFile(path.join(outDir, 'index.html'), renderRoute(shell, '/', d));
       // /paper is drawn only in the browser: its own head, an empty #root.
-      for (const route of ['/work', '/paper']) {
+      for (const route of ['/work', '/paper', ...d.projects.map((p) => `/work/${p.slug}`)]) {
         await fs.mkdir(path.join(outDir, route.slice(1)), { recursive: true });
         await fs.writeFile(path.join(outDir, route.slice(1), 'index.html'), renderRoute(shell, route, d));
       }

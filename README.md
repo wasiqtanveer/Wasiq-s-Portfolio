@@ -391,7 +391,7 @@ the router mounts. Stale external links still land correctly.
 
 Full-Stack Developer & Automation Engineer · Kohat, Pakistan
 
-[Live site](https://wasiq-portfolio-delta.vercel.app) · [GitHub](https://github.com/wasiqtanveer) · [LinkedIn](https://www.linkedin.com/in/wasiq-tanveer/) · mwasqit@gmail.com
+[Live site](https://wasiq-portfolio-delta.vercel.app) · [GitHub](https://github.com/wasiqtanveer) · [LinkedIn](https://www.linkedin.com/in/wasiq-tanveer/) · mwasiqt@gmail.com
 
 <br/>
 

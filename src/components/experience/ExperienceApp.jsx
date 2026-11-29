@@ -13,6 +13,7 @@ import PageCurtain from './PageCurtain';
 import Preloader from './Preloader';
 import { sound } from './sfx';
 import Portfolio, { WorkIndex } from './Portfolio';
+import ProjectPage from './ProjectPage';
 import { travelTo, fontsSettled, ROUTE_SETTLED } from './motion';
 import useRouteMeta from '../../seo/useRouteMeta';
 import './experience.css';
@@ -115,7 +116,7 @@ function Experience() {
 
   return <div id="top">
     {!isPaper && <><a href="#main-content" className="skip-link">Skip to content</a><LiquidNav /><SharpCursor /><InteractionSound /><PageCurtain /><Preloader /></>}
-    <Routes><Route path="/" element={<Portfolio />} /><Route path="/work" element={<WorkIndex />} /><Route path="/paper" element={<Suspense fallback={<div className="exp-loading">Loading the paper lab…</div>}><PaperLab /></Suspense>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>
+    <Routes><Route path="/" element={<Portfolio />} /><Route path="/work" element={<WorkIndex />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/paper" element={<Suspense fallback={<div className="exp-loading">Loading the paper lab…</div>}><PaperLab /></Suspense>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>
     {!isPaper && <Suspense fallback={null}><Waaazek /></Suspense>}
     {import.meta.env.PROD && <><Analytics /><SpeedInsights /></>}
   </div>;

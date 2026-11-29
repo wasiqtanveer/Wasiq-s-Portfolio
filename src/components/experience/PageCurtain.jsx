@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { sound } from './sfx';
 import { pageCurtain, mainThreadIdle, ROUTE_SETTLED } from './motion';
+import { projects } from './projects';
 
 // Moving between the homepage and the project index is a physical event: the
 // same emerald cloth as the first-load preloader drops, names where you are
@@ -15,6 +16,7 @@ import { pageCurtain, mainThreadIdle, ROUTE_SETTLED } from './motion';
 const DESTINATIONS = {
   '/': ['Back to', 'the good stuff.'],
   '/work': ['The work.', 'And the play.'],
+  ...Object.fromEntries(projects.map((project) => [`/work/${project.slug}`, ['Up close:', `${project.short}.`]])),
 };
 
 const OFF = 'translate3d(0, calc(-100% - 23vh), 0)'; // above the screen, hem included

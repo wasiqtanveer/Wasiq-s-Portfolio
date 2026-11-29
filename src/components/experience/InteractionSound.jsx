@@ -10,7 +10,7 @@ const materialFor = (element) => {
   if (element.matches('.exp-contact-orb, .exp-send')) return 'heavy';
   if (element.matches('.exp-project-visual, .exp-lab-art')) return 'slab';
   if (element.matches('.exp-nav a, .exp-wordmark, .exp-scroll-cue, .waaazek-wrapper, .waaazek-pill, .waaazek-icon-btn, .waaazek-send-btn, .waaazek-scroll-btn')) return 'pill';
-  if (element.matches('.exp-text-link, .exp-contact-email, .exp-all-work, .exp-footer-bottom a, .exp-project-info h3 a, .exp-section-kicker a, .exp-form-status a')) return 'paper';
+  if (element.matches('.exp-text-link, .exp-contact-email, .exp-all-work, .exp-case-next, .exp-footer-bottom a, .exp-project-info h3 a, .exp-section-kicker a, .exp-form-status a')) return 'paper';
   return 'wood';
 };
 

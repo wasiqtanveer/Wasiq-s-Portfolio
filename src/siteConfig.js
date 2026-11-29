@@ -2,13 +2,12 @@
  * Single source of truth for contact details and social links.
  *
  * These used to be duplicated per component, which is how the contact address
- * drifted: Contact.jsx advertised `mwasiqt@` while the chat assistant, the API
- * system prompt, and the README all said `mwasqit@`. One of those bounced, and
- * nothing surfaced the failure — an interested visitor simply never heard back.
+ * drifted: one place said `mwasiqt@`, others `mwasqit@` (i and q transposed).
+ * The real address is `mwasiqt@gmail.com` (confirmed by Wasiq, Nov 2026).
  * Import from here rather than retyping an address.
  */
 
-export const CONTACT_EMAIL = 'mwasqit@gmail.com';
+export const CONTACT_EMAIL = 'mwasiqt@gmail.com';
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 
 export const RESPONSE_TIME = 'Within 24 hours';

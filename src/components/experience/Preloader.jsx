@@ -54,7 +54,7 @@ export default function Preloader() {
     const fonts = fontsSettled();
     const tasks = home
       ? [['fonts', fonts], ['portrait', imageReady(document.querySelector('.exp-hero-portrait img'))], ['knot', settle(knotReady(), KNOT_GRACE)]]
-      : [['fonts', fonts], ['work', imageReady(document.querySelector('.exp-project-visual img'))]];
+      : [['fonts', fonts], ['work', imageReady(document.querySelector('.exp-project-visual img, .exp-case-visual img'))]];
     const done = new Set();
     const timers = [];
     let alive = true, finished = false;

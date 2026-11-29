@@ -293,7 +293,7 @@ export default function PaperHero() {
 
               <div className="ph-fade mt-7 flex flex-wrap gap-3" style={{ opacity: 0 }}>
                 <a
-                  href="/Wasiq_CV_v2.pdf"
+                  href="/Wasiq_Tanveer_CV.pdf"
                   download
                   onMouseEnter={() => hover(true)}
                   onMouseLeave={() => hover(false)}

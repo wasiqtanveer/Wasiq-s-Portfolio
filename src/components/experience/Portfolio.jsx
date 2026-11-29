@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import emailjs from '@emailjs/browser';
 import CursorPortrait from './CursorPortrait';
 import { CONTACT_EMAIL, CONTACT_MAILTO, SOCIAL_LINKS } from '../../siteConfig';
-import { projects, experiments, numberWord, pad2 } from './projects';
+import { projects, experiments, numberWord, pad2, projectPath } from './projects';
 import KnotMark from './KnotMark';
 import { createSpring, heroRig, pageCurtain, fontsSettled } from './motion';
 import { sound } from './sfx';
@@ -15,7 +15,7 @@ const Sculpture = lazy(() => import('./Sculpture'));
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function Arrow({ diagonal = true }) {
+export function Arrow({ diagonal = true }) {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={diagonal ? 'M5 19 19 5M5 5h14v14' : 'M3 12h18m-7-7 7 7-7 7'} stroke="currentColor" strokeWidth="1.5" /></svg>;
 }
 
@@ -123,11 +123,11 @@ function Portal() {
   return <section className="exp-portal" data-tone="ink" aria-label="A scroll journey through selected projects">
     <div className="exp-portal-top exp-label"><span>Small details. Bigger possibilities.</span><span>Keep going ↓</span></div>
     <div className="exp-portal-grid" aria-hidden="true">
-      <div className="exp-portal-tile exp-portal-one"><img src={projects[1].image} alt="" loading="lazy" /></div>
+      <div className="exp-portal-tile exp-portal-one"><img src="/projects/Paper%20Vault.jpg" alt="" loading="lazy" /></div>
       <div className="exp-portal-tile exp-portal-two"><span>Made<br /><em>to move.</em></span><i><KnotMark /></i></div>
       <div className="exp-portal-tile exp-portal-three"><img src="/projects/Adgroup%20chart.jpg" alt="" loading="lazy" /></div>
-      <div className="exp-portal-tile exp-portal-center"><img src={projects[0].image} alt="" loading="eager" /><div className="exp-portal-center-label"><span>01 / ADS ACCELERATION</span><Arrow /></div></div>
-      <div className="exp-portal-tile exp-portal-four"><img src={projects[2].image} alt="" loading="lazy" /></div>
+      <div className="exp-portal-tile exp-portal-center"><img src="/projects/ads-dashboard-controls.jpg" alt="" loading="eager" /><div className="exp-portal-center-label"><span>01 / ADS CONSOLE</span><Arrow /></div></div>
+      <div className="exp-portal-tile exp-portal-four"><img src="/projects/notely-dashboard.jpg" alt="" loading="lazy" /></div>
       <div className="exp-portal-tile exp-portal-five"><span>Good code.<br />Great feeling.</span><i>↗</i></div>
       <div className="exp-portal-tile exp-portal-six"><img src="/projects/slack%20bsr.png" alt="" loading="lazy" /></div>
     </div>
@@ -142,8 +142,8 @@ const TOTAL_PROJECTS = projects.length + experiments.length;
 // The browser frame on a featured card. A project with a `gallery` cycles its
 // screens (crossfade, or a plain swap under reduced motion via CSS) and only
 // while the frame is on screen; the address bar follows the active screen.
-function BrowserScreens({ project }) {
-  const screens = project.gallery ?? [{ src: project.image, label: new URL(project.url).hostname, alt: `${project.title} website interface` }];
+export function BrowserScreens({ project }) {
+  const screens = project.gallery ?? [{ src: project.image, label: project.url ? new URL(project.url).hostname : project.name, alt: `${project.title} interface` }];
   const [active, setActive] = useState(0);
   const frame = useRef(null);
   useEffect(() => {
@@ -155,8 +155,9 @@ function BrowserScreens({ project }) {
     observer.observe(frame.current);
     return () => { observer.disconnect(); stop(); };
   }, [screens.length]);
-  return <div ref={frame} className="exp-browser">
-    <div className="exp-browser-bar"><i /><i /><i /><span>{screens[active].label}</span></div>
+  // A project whose art is already a finished plate (frame: false) is shown as itself, not inside a browser.
+  return <div ref={frame} className={project.frame === false ? 'exp-browser exp-browser-bare' : 'exp-browser'}>
+    {project.frame !== false && <div className="exp-browser-bar"><i /><i /><i /><span>{screens[active].label}</span></div>}
     <div className="exp-browser-screens">
       {screens.map((screen, index) => <img key={screen.src} src={screen.src} alt={index === active ? screen.alt : ''} aria-hidden={index === active ? undefined : 'true'} className={index === active ? 'is-active' : undefined} loading="lazy" width="1366" height="650" />)}
     </div>
@@ -199,12 +200,12 @@ function Project({ project, index }) {
     return () => media.revert();
   }, { scope: root });
   return <article ref={root} className={`exp-project exp-project-${index + 1}`}>
-    <a className="exp-project-visual" href={project.url} target="_blank" rel="noopener noreferrer" style={{ '--project-color': project.color }} aria-label={`Visit ${project.title} (opens in a new tab)`}>
+    <Link className="exp-project-visual" to={projectPath(project)} style={{ '--project-color': project.color }} aria-label={`Read about ${project.title}`}>
       <div className="exp-project-art-label"><span>{project.name}</span><span>{project.mark}</span></div>
       <div className="exp-project-tilt"><div className="exp-browser-lift"><i className="exp-browser-shadow" aria-hidden="true" /><BrowserScreens project={project} /></div></div>
-      <span className="exp-visual-meta exp-label">Thoughtfully built. Ready to use.</span><span className="exp-visit-bubble">View<br />project <Arrow /></span>
-    </a>
-    <div className="exp-project-info"><span className="exp-project-number exp-label">0{index + 1} / {project.year}</span><div><span className="exp-label">{project.category}</span><h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title} <Arrow /></a></h3><p>{project.description}</p><div className="exp-project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div></div>
+      <span className="exp-visual-meta exp-label">{project.status}</span><span className="exp-visit-bubble">View<br />project <Arrow /></span>
+    </Link>
+    <div className="exp-project-info"><span className="exp-project-number exp-label">{pad2(index + 1)} / {project.year}</span><div><span className="exp-label">{project.category} / {project.status}</span><h3><Link to={projectPath(project)}>{project.title} <Arrow /></Link></h3><p>{project.description}</p><div className="exp-project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div></div>
   </article>;
 }
 
@@ -243,7 +244,7 @@ function About() {
     <div className="exp-section-kicker exp-label"><span>02 / The person behind the pixels</span><span>A developer. And then some.</span></div>
     <div className="exp-about-grid">
       <div className="exp-portrait-wrap"><div className="exp-portrait"><img src="/portrait-sprites/neutral.webp" alt="Wasiq Tanveer" loading="lazy" width="1024" height="1536" /><span className="exp-portrait-star" aria-hidden="true"><KnotMark /></span></div><span className="exp-label">Hello from Pakistan <span aria-hidden="true">↗</span></span></div>
-      <div className="exp-about-copy"><h2 id="about-title" data-reveal><span className="exp-line-mask"><span>Curiosity,</span></span><span className="exp-line-mask"><em>put to work.</em></span></h2><p>I’m Wasiq. I build the parts you see, the systems you don’t, and the little details that make everything click.</p><p>Sometimes that’s a full-stack web app. Sometimes it’s a Chrome extension or an automation that quietly saves someone hours. I like making useful things feel effortless.</p><MagneticLink href="/Wasiq_CV_v2.pdf" download className="exp-text-link">A little more about me — my CV <span>↓</span></MagneticLink></div>
+      <div className="exp-about-copy"><h2 id="about-title" data-reveal><span className="exp-line-mask"><span>Curiosity,</span></span><span className="exp-line-mask"><em>put to work.</em></span></h2><p>I’m Wasiq. I build the parts you see, the systems you don’t, and the little details that make everything click.</p><p>Sometimes that’s a full-stack web app. Sometimes it’s a Chrome extension or an automation that quietly saves someone hours. I like making useful things feel effortless.</p><MagneticLink href="/Wasiq_Tanveer_CV.pdf" download className="exp-text-link">A little more about me — my CV <span>↓</span></MagneticLink></div>
     </div>
     <div className="exp-capabilities"><div className="exp-capability-intro"><span className="exp-label">Different disciplines.<br />One connected experience.</span><span className="exp-asterisk" aria-hidden="true"><KnotMark /></span></div><div className="exp-capability-list">
       <details open><summary><span>01</span>Creative development<i>+</i></summary><div><p>Distinctive websites with thoughtful interaction, expressive motion, and a strong point of view.</p><span>React / Next.js / GSAP / Three.js</span></div></details>
@@ -366,12 +367,16 @@ export function ContactFooter() {
   </footer>;
 }
 
-function usePageMotion(root, archive = false) {
+// Shared with ProjectPage.jsx. Exporting a hook here only costs fast refresh
+// for this file during development.
+// eslint-disable-next-line react-refresh/only-export-components
+export function usePageMotion(root, archive = false) {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add({ desktop: '(min-width: 800px)', motion: '(prefers-reduced-motion: no-preference)' }, (context) => {
       if (!context.conditions.motion) return;
       const desktop = context.conditions.desktop;
+      const horizontal = desktop;
       const select = gsap.utils.selector(root);
       const cleanups = [];
       if (!archive) {
@@ -460,7 +465,7 @@ function usePageMotion(root, archive = false) {
 
         const stage = select('.exp-featured-stage')[0];
         const rail = select('.exp-featured-rail')[0];
-        if (desktop) {
+        if (horizontal) {
           stage.dataset.horizontal = 'true';
           const distance = () => Math.max(0, rail.scrollWidth - stage.clientWidth);
           const counter = stage.querySelector('.exp-rail-status b');
@@ -531,7 +536,7 @@ function usePageMotion(root, archive = false) {
         else gsap.from(element, { yPercent: 25, opacity: 0, duration: 0.85, ease: 'expo.out', scrollTrigger: trigger });
       });
       select('.exp-project-visual').forEach((element) => {
-        if (desktop && !archive) return;
+        if (horizontal && !archive) return;
         gsap.fromTo(element.querySelector('.exp-browser-lift'), { yPercent: 9, rotation: -3, scale: 0.96 }, { yPercent: -5, rotation: 1, scale: 1.02, ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
       gsap.fromTo('.exp-contact', { clipPath: `inset(0% 0% 0% 0% round ${desktop ? 140 : 45}px ${desktop ? 140 : 45}px 0px 0px)` }, { clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', ease: 'none', scrollTrigger: { trigger: '.exp-contact', start: 'top bottom', end: 'top 30%', scrub: 0.45 } });

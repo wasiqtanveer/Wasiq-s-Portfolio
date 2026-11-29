@@ -13,7 +13,23 @@ export const routeMeta = {
   },
   '/work': {
     title: 'Projects & Experiments — Wasiq Tanveer, Full Stack Developer',
-    description: 'All projects by Wasiq Tanveer: full stack web apps, an Amazon PPC client dashboard, a student paper library, a MERN app, and Python and Slack automation.',
+    description: 'All projects by Wasiq Tanveer: an Amazon PPC client console, Nigraan WiFi fall detection, a student paper archive, an attendance PWA and Python automation.',
+  },
+  '/work/ads-console': {
+    title: 'Ads Acceleration Console — Amazon PPC Dashboard | Wasiq Tanveer',
+    description: 'An Amazon PPC client console: 15+ reports, a campaign builder, a nightly Amazon Ads, Keepa and Datarova pipeline on Cloudflare, and a Claude MCP server.',
+  },
+  '/work/nigraan': {
+    title: 'Nigraan — WiFi Fall Detection with ESP32-S3 | Wasiq Tanveer',
+    description: 'Nigraan detects falls with WiFi alone: ESP32-S3 boards read channel state information, an LSTM spots the fall, and the app calls the patient. FYP in progress.',
+  },
+  '/work/paper-vault': {
+    title: 'Paper Vault — Moderated Exam Paper Archive | Wasiq Tanveer',
+    description: 'Paper Vault: students upload past exam papers, moderators approve them, and approved papers become a searchable archive. Built with React and Supabase.',
+  },
+  '/work/cr-attendance': {
+    title: 'CR Attendance — Class Attendance PWA | Wasiq Tanveer',
+    description: 'CR Attendance: a phone-first PWA for class representatives to mark attendance in seconds, import rosters from Excel and export styled reports.',
   },
   '/paper': {
     title: 'Paper Lab — Wasiq Tanveer',
