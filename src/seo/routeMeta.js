@@ -21,7 +21,7 @@ export const routeMeta = {
   },
   '/work/nigraan': {
     title: 'Nigraan — WiFi Fall Detection with ESP32-S3 | Wasiq Tanveer',
-    description: 'Nigraan detects falls with WiFi alone: ESP32-S3 boards read channel state information, an LSTM spots the fall, and the app calls the patient. FYP in progress.',
+    description: 'Nigraan detects falls with WiFi alone: ESP32-S3 boards read channel state information and a model spots the fall. Final year project, in progress.',
   },
   '/work/paper-vault': {
     title: 'Paper Vault — Moderated Exam Paper Archive | Wasiq Tanveer',

@@ -38,8 +38,8 @@ export const projects = [
   {
     slug: 'nigraan', tagline: 'No cameras. Just WiFi.', short: 'Nigraan', title: 'Nigraan', status: 'In development',
     category: 'Final year project / IoT + machine learning', year: '2026 — now',
-    description: 'No cameras. No wearables. Just WiFi. Two ESP32-S3 boards read how a body bends the WiFi signal between them; a model spots a fall, the app calls the patient, and a supervisor is alerted if nobody answers.',
-    tags: ['ESP32-S3', 'ESP-IDF', 'Python', 'LSTM'], image: '/projects/nigraan/banner.svg', frame: false,
+    description: 'No cameras. No wearables. Just WiFi. Two ESP32-S3 boards read how a body bends the WiFi signal between them, and a model spots a fall. Next, the app will call the patient and alert a supervisor if nobody answers.',
+    tags: ['ESP32-S3', 'ESP-IDF', 'Python', 'scikit-learn'], image: '/projects/nigraan/banner.svg', frame: false,
     gallery: [
       { src: '/projects/nigraan/banner.svg', label: 'nigraan', alt: 'Nigraan: fall detection from WiFi alone' },
     ],
@@ -50,17 +50,17 @@ export const projects = [
       sections: [
         { heading: 'How it works', list: [
           'Sense: one board sends a steady stream of WiFi packets; the other measures the Channel State Information (CSI) of each, how strongly every sub-channel arrived and how its phase shifted',
-          'Detect: a body moving between the boards bends and reflects the signal. A fall leaves a distinct pattern, sudden movement then stillness near the floor, which an LSTM trained on our own recordings will recognise, with an SVM baseline for comparison',
+          'Detect: a body moving between the boards bends and reflects the signal, and a fall leaves a distinct pattern. Our first model is a Random Forest trained on our own recordings, with an SVM for comparison. An LSTM is planned',
           'Respond: on a fall, the mobile app places a voice check-in call to the patient. No answer, and the supervisor’s dashboard is alerted straight away',
         ], after: ['Raw signal data stays on the local machine. Only fall events and check-in results go to the cloud.'],
         image: { src: '/projects/nigraan/how-it-works.svg', alt: 'How Nigraan works: two ESP32-S3 boards sense a person through WiFi, a model detects the fall, the app calls the patient or alerts a supervisor', width: 1280, height: 600 } },
-        { heading: 'Hardware', body: ['Two ESP32-S3 DevKitC-1 boards (16 MB flash, 8 MB PSRAM) with matched external antennas, linked directly over ESP-NOW with no router. The transmitter sends 100 packets a second; our receiver firmware streams CSI over USB at 3 Mbaud, about 80 packets a second with none dropped on the board.'],
+        { heading: 'Hardware', body: ['Two ESP32-S3 DevKitC-1 boards (16 MB flash, 8 MB PSRAM), linked directly over ESP-NOW with no router. The transmitter sends 100 packets a second, and our receiver firmware streams CSI over USB at 3 Mbaud, about 90 packets a second.'],
           image: { src: '/projects/nigraan/esp32s3-board.webp', alt: 'ESP32-S3 DevKitC-1 N16R8 board with an external antenna', width: 382, height: 457, small: true } },
-        { heading: 'Where it is now', body: ['The hardware, the ESP-IDF build pipeline, a live CSI viewer and recorder, and the full-rate receiver firmware are done, and movement sensing is verified (five of five crossings detected). Next: the dataset of falls, walking, sitting and an empty room; then the model, real-time detection, the Supabase and Firebase alerting, a React supervisor dashboard and a React Native patient app.'],
+        { heading: 'Where it is now', body: ['The hardware, firmware, live viewer and recorder are done. We have recorded 170 labelled clips, 60 of them falls. In same-day testing the first model catches 83% of falls, but far fewer on a day it has not seen. Next: more sessions, fewer false alarms, an LSTM, then the alerts, dashboard and patient app.'],
           image: { src: '/projects/nigraan/architecture.svg', alt: 'Nigraan system architecture: boards in the room, signal processing and the fall model on a local machine, Supabase and Firebase in the cloud, patient app and supervisor dashboard', width: 1280, height: 660 } },
         { heading: 'Team', body: ['Built with Nasir Hayat and Kafayat Ullah Afridi as our final year project.'] },
       ],
-      stack: ['ESP32-S3', 'ESP-IDF 5.5', 'Espressif esp-csi', 'ESP-NOW', 'Python 3.12', 'LSTM', 'SVM', 'Supabase', 'Firebase Cloud Messaging', 'React', 'React Native'],
+      stack: ['ESP32-S3', 'ESP-IDF 5.5', 'Espressif esp-csi', 'ESP-NOW', 'Python 3.12', 'scikit-learn', 'Random Forest', 'SVM', 'Supabase', 'Firebase Cloud Messaging', 'React', 'React Native'],
       links: [],
       note: 'The repository is private while the project is in development.',
     },

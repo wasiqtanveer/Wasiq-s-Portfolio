@@ -14,7 +14,7 @@
 ## Featured projects
 
 - [Ads Acceleration Console](https://wasiq-portfolio-delta.vercel.app/work/ads-console) (2025 to now, active): The client console of an Amazon PPC agency: 15+ reports, a campaign builder, per-client access with an audit log, a nightly Cloudflare Worker pulling Amazon Ads, Keepa and Datarova data into D1, and an MCP server so Claude can read it. React 19, Cloudflare Workers, D1.
-- [Nigraan](https://wasiq-portfolio-delta.vercel.app/work/nigraan) (2026 to now, final year project, in development, with Nasir Hayat and Kafayat Ullah Afridi): Fall detection with WiFi alone. ESP32-S3 boards measure channel state information, an LSTM detects falls, and the app calls the patient and alerts a supervisor. ESP-IDF, Python, LSTM.
+- [Nigraan](https://wasiq-portfolio-delta.vercel.app/work/nigraan) (2026 to now, final year project, in development, with Nasir Hayat and Kafayat Ullah Afridi): Fall detection with WiFi alone. ESP32-S3 boards measure channel state information, a Random Forest trained on their own recordings detects falls (an LSTM is planned), and the app will call the patient and alert a supervisor. 170 labelled clips recorded so far; in same-day testing the first model catches 83% of falls, far fewer on an unseen day. ESP-IDF, Python, scikit-learn.
 - [Paper Vault](https://wasiq-portfolio-delta.vercel.app/work/paper-vault) (2025, maintained): A moderated archive where students upload past exam papers and moderators approve them. React, Supabase, Cloudflare R2.
 - [CR Attendance](https://wasiq-portfolio-delta.vercel.app/work/cr-attendance) (2025, maintained): A phone-first attendance PWA for class representatives, with Excel import and styled Excel export. React 19, Supabase.
 
@@ -32,7 +32,7 @@
 
 ## Skills
 
-React, Next.js, Node.js, Express, TypeScript, JavaScript, PostgreSQL, Supabase, Cloudflare Workers, Cloudflare D1, Python, ESP32 / ESP-IDF, machine learning (LSTM), MCP, Chrome Extensions, GSAP, Three.js, GitHub Actions
+React, Next.js, Node.js, Express, TypeScript, JavaScript, PostgreSQL, Supabase, Cloudflare Workers, Cloudflare D1, Python, ESP32 / ESP-IDF, machine learning (scikit-learn), MCP, Chrome Extensions, GSAP, Three.js, GitHub Actions
 
 ## Links
 
