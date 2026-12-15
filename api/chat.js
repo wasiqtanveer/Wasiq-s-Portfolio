@@ -129,6 +129,14 @@ function rateLimit(ip) {
   return { ok: arr.length <= RATE_LIMIT.max, remaining, retryAfter }
 }
 
+// Providers retire model names without much warning (gemini-1.5-flash and
+// llama-3.1-8b-instant both vanished and took the chatbot down). Each list is
+// tried in order, newest alias first, so one retirement no longer breaks chat.
+// Override with GEMINI_MODELS / GROQ_MODELS (comma separated) in Vercel if needed.
+const listFromEnv = (v, fallback) => (v ? v.split(',').map(x => x.trim()).filter(Boolean) : fallback)
+const GEMINI_MODELS = listFromEnv(process.env.GEMINI_MODELS, ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash'])
+const GROQ_MODELS = listFromEnv(process.env.GROQ_MODELS, ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'])
+
 const MAX_MSG_LEN = 1000   // reject absurdly long single messages
 const MAX_HISTORY = 20     // only ever forward the last N turns to the model
 
@@ -174,50 +182,71 @@ export default async function handler(req, res) {
       role: m.role === 'model' ? 'assistant' : 'user',
       content: m.parts?.[0]?.text || ''
     }))
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${groqKey}`
-      },
-      body: JSON.stringify({
-        model: 'llama-3.1-8b-instant',
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          ...formattedHistory,
-          { role: 'user', content: userMessage }
-        ],
-        temperature: 0.7,
-        max_tokens: 300,
-      })
-    })
-    const data = await response.json()
-    if (data.error) throw new Error(data.error.message || "Groq API Error")
-    const reply = data?.choices?.[0]?.message?.content
-    if (!reply) throw new Error('No reply from Groq')
-    return reply;
+    let lastErr
+    for (const model of GROQ_MODELS) {
+      try {
+        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${groqKey}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: 'system', content: SYSTEM_PROMPT },
+              ...formattedHistory,
+              { role: 'user', content: userMessage }
+            ],
+            temperature: 0.7,
+            // gpt-oss models think before they answer; keep that short so the
+            // token budget goes to the reply, not the reasoning.
+            max_tokens: 700,
+            reasoning_effort: 'low',
+          })
+        })
+        const data = await response.json()
+        if (data.error) throw new Error(data.error.message || "Groq API Error")
+        const reply = data?.choices?.[0]?.message?.content
+        if (!reply) throw new Error('No reply from Groq')
+        return reply
+      } catch (err) {
+        lastErr = err
+        console.error(`GROQ ${model} FAILED: ${err.message}`)
+      }
+    }
+    throw lastErr
   }
 
   // Define Gemini fetcher (1.5-flash fallback)
   const fetchGemini = async () => {
     if (!process.env.GEMINI_API_KEY) throw new Error("Missing GEMINI_API_KEY")
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${process.env.GEMINI_API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [...safeHistory, { role: 'user', parts: [{ text: userMessage }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 300 }
-        })
+    let lastErr
+    for (const model of GEMINI_MODELS) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+              contents: [...safeHistory, { role: 'user', parts: [{ text: userMessage }] }],
+              generationConfig: { temperature: 0.7, maxOutputTokens: 600 }
+            })
+          }
+        )
+        const data = await response.json()
+        if (data.error) throw new Error(data.error.message || "Gemini API Error")
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text
+        if (!reply) throw new Error('No reply from Gemini')
+        return reply
+      } catch (err) {
+        lastErr = err
+        console.error(`GEMINI ${model} FAILED: ${err.message}`)
       }
-    )
-    const data = await response.json()
-    if (data.error) throw new Error(data.error.message || "Gemini API Error")
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text
-    if (!reply) throw new Error('No reply from Gemini')
-    return reply;
+    }
+    throw lastErr
   }
 
   try {
