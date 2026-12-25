@@ -56,7 +56,7 @@ export const projects = [
         image: { src: '/projects/nigraan/how-it-works.svg', alt: 'How Nigraan works: two ESP32-S3 boards sense a person through WiFi, a model detects the fall, the app calls the patient or alerts a supervisor', width: 1280, height: 600 } },
         { heading: 'Hardware', body: ['Two ESP32-S3 DevKitC-1 boards (16 MB flash, 8 MB PSRAM), linked directly over ESP-NOW with no router. The transmitter sends 100 packets a second, and our receiver firmware streams CSI over USB at 3 Mbaud, about 90 packets a second.'],
           image: { src: '/projects/nigraan/esp32s3-board.webp', alt: 'ESP32-S3 DevKitC-1 N16R8 board with an external antenna', width: 382, height: 457, small: true } },
-        { heading: 'Where it is now', body: ['The hardware, firmware, live viewer and recorder are done. We have recorded 170 labelled clips, 60 of them falls. In same-day testing the first model catches 83% of falls, but far fewer on a day it has not seen. Next: more sessions, fewer false alarms, an LSTM, then the alerts, dashboard and patient app.'],
+        { heading: 'Where it is now', body: ['The boards, firmware, data recording, first fall model and live detection are working, and alerts now reach a caregiver dashboard. Next: better accuracy on new days, fewer false alarms and the patient app.'],
           image: { src: '/projects/nigraan/architecture.svg', alt: 'Nigraan system architecture: boards in the room, signal processing and the fall model on a local machine, Supabase and Firebase in the cloud, patient app and supervisor dashboard', width: 1280, height: 660 } },
         { heading: 'Team', body: ['Built with Nasir Hayat and Kafayat Ullah Afridi as our final year project.'] },
       ],

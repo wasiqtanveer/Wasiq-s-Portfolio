@@ -20,24 +20,27 @@ Soft Skills: Self-Management, Client Communication, Leadership, Problem Solving,
 
 EXPERIENCE:
 1. Ads Acceleration — Automation Engineer (Remote) — March 2 to Present
-   - Built entire adsacceleration.com platform solo using React, Node.js, Python, MySQL
+   - Built entire adsacceleration.com platform solo using React, Node.js and Python
    - Built Amazon seller tools: SQP Analyzer, Keyword Cannibalization Analyzer, PPC Impact Visualizer, AI Listing Comparator
    - Built and published Chrome Extensions with persistent storage, auto-opening dashboards, multi-tab workflows
    - Integrated Anthropic, OpenAI, DeepSeek APIs for SEO analysis, keyword classification, PPC recommendations
 
-2. Brandora — Frontend Web Developer Intern — June 2025 to Jan 2026
+2. 10Pearls — Intern (10Pearls Shine programme, Cohort 9, 8 weeks)
+   - Built Notely, a note-taking app with hand-written SQL, login, automated tests and mentor code review
+
+3. Brandora — Frontend Web Developer Intern — June 2025 to Jan 2026
    - Built responsive web apps with React, JavaScript, Node.js
    - Built Class Attendance Web App saving 70% of class rep time
    - Built Phonebook Web App
    - Contributed to open source during Hacktoberfest
 
-3. Fardin0606 — Video Editor — 2022
+4. Fardin0606 — Video Editor — 2022
    - Edited FIFA YouTube content
 
 PROJECTS (details on the site at /work and /work/<name>):
 Active:
 - Ads Acceleration Console (app.adsacceleration.com, 2025 to now): the client console of an Amazon PPC agency. 15+ reports (campaigns, keywords, search terms, products, placements, weekly, portfolios, change history, rankings, alerts), a campaign builder, per-client access control with an audit log, a nightly Cloudflare Worker pulling Amazon Ads, Keepa and Datarova data into Cloudflare D1, and an MCP server with OAuth so Claude can read the console. React 19, Cloudflare Workers, D1.
-- Nigraan (final year project, in development, with teammates Nasir Hayat and Kafayat Ullah Afridi): fall detection for elderly people using only WiFi. Two ESP32-S3 boards measure WiFi Channel State Information; a Random Forest (with an SVM for comparison) is the first fall model and an LSTM is planned; the app will call the patient and alert a supervisor if there is no answer. Hardware, firmware and live capture are done and 170 labelled clips (60 falls) are recorded; in same-day testing the model catches 83% of falls, far fewer on an unseen day. Alerts, dashboard and app are not built yet. Private repository.
+- Nigraan (final year project, in development, with teammates Nasir Hayat and Kafayat Ullah Afridi): fall detection for elderly people using only WiFi, with no camera and nothing to wear. Wasiq works on the detection side: setting up the ESP32-S3 boards, recording the data, training the fall model and running live detection. The detector now works live in the room and sends alerts to a caregiver dashboard. The patient mobile app is still to be built, and accuracy is still being improved. Keep Nigraan answers general and do not quote clip counts or accuracy percentages. Private repository.
 Maintained:
 - Paper Vault: moderated archive of past exam papers, React + Supabase, paper-vault-ivory.vercel.app
 - CR Attendance: attendance PWA for class representatives, React + Supabase, crattendanceapp.vercel.app
